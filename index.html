@@ -1,1 +1,80 @@
-
+<!doctype html>  <html lang="fr">  
+<head>  
+<meta charset="utf-8">  
+<meta name="viewport" content="width=device-width,initial-scale=1">  
+<meta name="theme-color" content="#071a36">  
+<title>Vœux 2027 | médecine et art oratoire</title>  
+<style>  
+:root{--navy:#071a36;--blue:#123b70;--gold:#d8b56d;--cream:#fff8e9}  
+*{box-sizing:border-box}  
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--cream);background:radial-gradient(ellipse at 50% 10%,#1d4775 0,#0b2344 42%,#040d1c 100%);display:grid;place-items:center;padding:24px;overflow-x:hidden}  
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#f7d98b 1px,transparent 1.5px),radial-gradient(#fff 1px,transparent 1.5px);background-size:83px 83px,127px 127px;background-position:10px 20px,45px 70px;opacity:.28}  
+main{width:min(100%,680px);text-align:center;position:relative;z-index:1}  
+.kicker{font:600 11px/1.5 Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#e8ce91}  
+h1{font-size:clamp(30px,7vw,54px);line-height:1.05;margin:12px 0 8px;font-weight:normal}  
+h1 span{color:#e6c77f;font-style:italic}  
+.sub{font:13px Arial,sans-serif;letter-spacing:.14em;color:#d5dfec;text-transform:uppercase;margin-bottom:35px}  
+.scene{height:300px;display:grid;place-items:center;perspective:1000px}  
+.envelope{width:min(88vw,390px);height:230px;position:relative;filter:drop-shadow(0 22px 25px #0008)}  
+.env-back{position:absolute;inset:0;background:linear-gradient(135deg,#e5d4ad,#b99a5e);border-radius:9px}  
+.letter{position:absolute;left:7%;width:86%;height:190px;bottom:12px;background:var(--cream);color:#102849;border-radius:5px;padding:22px 18px;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:transform 1s cubic-bezier(.2,.8,.2,1),z-index .1s;z-index:2;box-shadow:0 2px 12px #0002}  
+.letter .small{font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#98783c}  
+.letter strong{font-size:29px;font-weight:normal;margin:10px 0 4px}  
+.letter p{font:12px/1.5 Arial,sans-serif;margin:0;color:#526174}  
+.front{position:absolute;inset:0;background:linear-gradient(145deg,#d9c18f,#a9894e);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-radius:0 0 9px 9px;z-index:3}  
+.flap{position:absolute;inset:0;background:linear-gradient(145deg,#f0dfb8,#c5a86e);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .9s ease;z-index:4}  
+.seal{position:absolute;z-index:5;left:50%;top:52%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6df9e,#a77b36);border:2px solid #f6e4b5;display:grid;place-items:center;color:#fff8e9;font-size:20px;box-shadow:0 3px 8px #543b16}  
+.open .flap{transform:rotateX(180deg);z-index:1}  
+.open .letter{transform:translateY(-145px);z-index:6}  
+button{border:1px solid var(--gold);background:linear-gradient(135deg,#e6ca8d,#b28b4a);color:#101f37;padding:15px 27px;border-radius:40px;font:700 12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 25px #0003}  
+button:focus-visible{outline:3px solid white;outline-offset:4px}  
+.message{max-height:0;opacity:0;overflow:hidden;transition:max-height 1s ease,opacity .8s ease;margin:0 auto;max-width:560px}  
+.opened .message{max-height:440px;opacity:1;margin-top:22px}  
+.message h2{font-size:26px;font-weight:normal;color:#e6c77f;margin:0 0 12px}  
+.message p{font:15px/1.8 Arial,sans-serif;color:#e8edf5;margin:10px 0}  
+.signature{font:italic 18px Georgia,serif;color:#e6c77f;margin-top:20px}  
+.foot{font:10px Arial,sans-serif;letter-spacing:.16em;color:#a9b9ce;text-transform:uppercase;margin-top:30px}  
+@media(max-width:420px){.scene{height:275px}.envelope{height:205px}.letter{height:170px}.open .letter{transform:translateY(-125px)}.message p{font-size:14px}}  
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}  
+</style>  
+</head>  
+<body>  
+<main>  
+  <div class="kicker">Une pensée · Un engagement · Un avenir</div>  
+  <h1>Bonne année <span>2027</span></h1>  
+  <div class="sub">médecine et art oratoire</div>  
+  <div class="scene">  
+    <div class="envelope" id="envelope" aria-label="Enveloppe de vœux">  
+      <div class="env-back"></div>  
+      <div class="letter">  
+        <div class="small">À vous qui faites grandir le savoir</div>  
+        <strong>2027</strong>  
+        <p>Une nouvelle page s'ouvre…</p>  
+      </div>  
+      <div class="front"></div>  
+      <div class="flap"></div>  
+      <div class="seal">✦</div>  
+    </div>  
+  </div>  
+  <button id="open" type="button">Ouvrir votre message</button>  
+  <section class="message" id="message" aria-live="polite">  
+    <h2>Que 2027 soit une année d'accomplissement !</h2>  
+    <p>À toute notre communauté, nous adressons nos vœux les plus chaleureux. Que cette nouvelle année vous apporte la santé, la paix, le courage d'apprendre et la force de transformer vos connaissances en actions utiles.</p>  
+    <p>Continuons à faire vivre la science, à cultiver l'éloquence et à placer l'humain au cœur de chaque parole et de chaque engagement.</p>  
+    <p>Merci de cheminer avec nous. Ensemble, faisons de la connaissance une lumière et de la parole un instrument de progrès.</p>  
+    <div class="signature">Avec reconnaissance,<br>médecine et art oratoire 🥼🎤</div>  
+  </section>  
+  <div class="foot">Science · Éloquence · Humanité</div>  
+</main>  
+<script>  
+const button=document.getElementById('open');  
+const envelope=document.getElementById('envelope');  
+const main=document.querySelector('main');  
+button.addEventListener('click',()=>{  
+  const isOpen=main.classList.toggle('opened');  
+  envelope.classList.toggle('open',isOpen);  
+  button.textContent=isOpen?'Refermer la carte':'Ouvrir votre message';  
+});  
+</script>  
+</body>  
+</html>
